@@ -1,0 +1,483 @@
+/* Dark Theme with Blue Gradients - Inspired by Reference Design */
+
+:root {
+  /* Dark Theme Colors */
+  --bg-primary: #0a0e27;
+  --bg-secondary: #1a1d35;
+  --bg-card: #1e2139;
+  --bg-card-hover: #252842;
+
+  /* Blue Gradient */
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --gradient-text: linear-gradient(135deg, #60a5fa, #3b82f6);
+
+  /* Accent Colors - Blue Theme */
+  --accent-blue: #3b82f6;
+  --accent-blue-light: #60a5fa;
+  --accent-blue-dark: #1d4ed8;
+  --accent-cyan: #06b6d4;
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a0aec0;
+  --text-muted: #718096;
+
+  /* Border & Shadow */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(59, 130, 246, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Global Overrides */
+body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Network Pattern Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animated Network Lines */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(29, 78, 216, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Ensure content is above background */
+.navbar,
+main,
+.bg-layered,
+.particle-canvas {
+  position: relative;
+  z-index: 10;
+}
+
+/* Navbar Dark Theme */
+.navbar {
+  background: rgba(26, 29, 53, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar h2 {
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+.navbar a {
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+  color: var(--accent-blue) !important;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.navbar a::after {
+  background: var(--gradient-primary);
+}
+
+.navbar span {
+  color: var(--text-primary) !important;
+}
+
+.navbar button {
+  background: var(--gradient-primary);
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--shadow-glow);
+}
+
+.navbar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+}
+
+/* Container Dark Theme */
+.container {
+  background: rgba(30, 33, 57, 0.8) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.container h2 {
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+.container h3,
+.container h4 {
+  color: var(--text-primary) !important;
+}
+
+.container p,
+.container label,
+.container span {
+  color: var(--text-secondary) !important;
+}
+
+/* Form Inputs - BLACK BACKGROUND WITH WHITE ITALIC TEXT */
+.form input:not([type="file"]),
+.form textarea,
+.form select,
+input:not([type="file"]),
+textarea,
+select {
+  background: #000000 !important;
+  border: 1px solid var(--border-color) !important;
+  color: #ffffff !important;
+  font-style: italic;
+  transition: all 0.3s ease;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ensure select options are visible */
+select option {
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-style: italic;
+}
+
+.form input::placeholder,
+.form textarea::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.form input:not([type="file"]):focus,
+.form textarea:focus,
+.form select:focus,
+input:not([type="file"]):focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-style: italic;
+}
+
+/* File Input - Blue Button */
+input[type="file"] {
+  color: #ffffff !important;
+  font-style: normal !important;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border: 1px solid var(--border-glow) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  transition: all 0.3s ease !important;
+  box-shadow: var(--shadow-glow) !important;
+  margin-right: 1rem !important;
+}
+
+input[type="file"]::file-selector-button:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border: 1px solid var(--border-glow) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  transition: all 0.3s ease !important;
+  box-shadow: var(--shadow-glow) !important;
+  margin-right: 1rem !important;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Buttons Dark Theme */
+button {
+  background: var(--gradient-primary) !important;
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--shadow-glow);
+  color: white !important;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Issue Cards Dark Theme */
+.issue-card,
+.admin-issue-card {
+  background: rgba(30, 33, 57, 0.6) !important;
+  border: 1px solid var(--border-color) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.issue-card:hover,
+.admin-issue-card:hover {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  transform: translateY(-4px);
+}
+
+.issue-card h3,
+.issue-card h4,
+.admin-issue-card h3,
+.admin-issue-card h4 {
+  color: var(--text-primary) !important;
+}
+
+.issue-card p,
+.admin-issue-card p {
+  color: var(--text-secondary) !important;
+}
+
+.issue-meta {
+  color: var(--text-muted) !important;
+}
+
+.issue-meta strong {
+  color: var(--text-primary) !important;
+}
+
+/* Status Badges with Gradient */
+.status-badge {
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+.status-badge.open {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.2));
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.in-progress {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.2));
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.status-badge.resolved {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Priority Badges with Gradient */
+.priority-badge.urgent {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.2));
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.priority-badge.high {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.2));
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.priority-badge.normal {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.2));
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.priority-badge.low {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Department Cards */
+.department-card {
+  background: rgba(30, 33, 57, 0.6) !important;
+  border: 1px solid var(--border-color) !important;
+  backdrop-filter: blur(10px);
+}
+
+.department-card:hover {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.department-card h3 {
+  color: var(--text-primary) !important;
+}
+
+.department-card p {
+  color: var(--text-secondary) !important;
+}
+
+/* Glass Card Effect */
+.glass-card {
+  background: rgba(30, 33, 57, 0.6) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color) !important;
+}
+
+/* File Input */
+.file-input-label {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 2px dashed var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.file-input-label:hover {
+  border-color: var(--accent-blue) !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Filters Section */
+.filters-section {
+  background: rgba(30, 33, 57, 0.6) !important;
+  border: 1px solid var(--border-color);
+}
+
+.filters-section input,
+.filters-section select {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Pagination */
+.pagination {
+  background: rgba(30, 33, 57, 0.6) !important;
+  border: 1px solid var(--border-color);
+}
+
+/* Bulk Actions */
+.bulk-actions {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: var(--border-glow) !important;
+}
+
+/* Image Gallery */
+.image-gallery img {
+  border: 1px solid var(--border-color);
+}
+
+.image-gallery img:hover {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Scrollbar Dark Theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--accent-blue-light), var(--accent-blue));
+}
+
+/* Glow Effect for Interactive Elements */
+.glow-on-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+/* Text Gradient Utility */
+.text-gradient {
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+}
